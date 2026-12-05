@@ -32,7 +32,7 @@
   grid-template-rows: auto minmax(0, 1fr);
   gap: clamp(12px, 2svh, 24px);
   height: 100svh;
-  padding: var(--nav-height) 16px 0;
+  padding: calc(var(--nav-height) + clamp(12px, 2svh, 24px)) 16px 0;
   background: radial-gradient(ellipse 30% 21% at 38% 0%, #f7f3ddaa, transparent),
     radial-gradient(ellipse 25% 18% at 61% 0%, #ece9f7, transparent),
     radial-gradient(ellipse 28% 36% at 37% 62%, #fff8d9aa, transparent),
@@ -97,8 +97,18 @@
   .hero-actions { gap: 8px; }
   .hero-actions .hero-button { font-size: 14px; padding-inline: 17px; }
   .guide-art { top: 365px; bottom: 0; }
-  .guide-art i:nth-of-type(odd) { left: 7%; }
-  .guide-art i:nth-of-type(even) { left: 93%; }
+  /* Centers follow the diagonal segments in the guide SVG's 1460 × 1450 viewBox. */
+  .guide-art i:nth-of-type(n) { width: clamp(18px, 5vw, 30px); }
+  .guide-art i:nth-of-type(1), .guide-art i:nth-of-type(2) { top: 27.71%; }
+  .guide-art i:nth-of-type(1) { left: 10.82%; }
+  .guide-art i:nth-of-type(2) { left: 89.18%; }
+  .guide-art i:nth-of-type(3), .guide-art i:nth-of-type(4) { top: 47.29%; }
+  .guide-art i:nth-of-type(3) { left: 13.01%; }
+  .guide-art i:nth-of-type(4) { left: 86.99%; }
+  .guide-art i:nth-of-type(5), .guide-art i:nth-of-type(6) { top: 62.28%; }
+  .guide-art i:nth-of-type(5) { left: 16.58%; }
+  .guide-art i:nth-of-type(6) { left: 83.42%; }
+  .guide-art i::after { border-width: 0 0 2px 2px; }
   .hero-product { width: 86%; justify-self: center; }
 }
 
@@ -111,7 +121,7 @@
   .hero-product { height: 100%; }
   .showcase-copy p { font-size: 15px; }
   .guide-art { inset: 0; opacity: .35; }
-  .guide-art i { display: none; }
+  @media (min-width: 701px) { .guide-art i { display: none; } }
 }
 
 .showcase::after {
@@ -281,7 +291,7 @@
 .review-page[aria-hidden="true"] { visibility: hidden; }
 @media (min-width: 701px) { .stories { padding-block: 0; } .stories-intro { padding-block: 36px; } }
 @media (max-width: 700px) { .review-window { overflow: hidden; } .review-page { padding: 0; } }
-.mac-desktop { background: #487781 url("assets/mac-desktop.jpg") center/cover; }
+.mac-desktop { background: #487781 url("assets/sonoma-wallpaper.jpg") center/cover; }
 .mac-menubar { padding: 0 2%; justify-content: flex-start; gap: 2%; background: #f4f6f9cc; color: #20252b; font: 600 clamp(6px, .7vw, 10px)/1 -apple-system, Arial, sans-serif; white-space: nowrap; }
 .mac-menubar img { margin-left: auto; width: 5%; height: 78%; object-fit: cover; object-position: left; }
 .mac-panel { height: 81%; right: 8%; border-radius: 4%; }
