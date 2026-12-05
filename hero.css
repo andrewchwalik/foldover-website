@@ -1,12 +1,6 @@
-/* The navigation and artwork share one inset panel. */
-body:has(.showcase) {
-  padding: clamp(10px, 2vw, 30px) clamp(8px, 1.5vw, 24px) 0;
-  background: linear-gradient(125deg, #f0ede4, #eeedf5 70%) fixed;
-}
 .page:has(.showcase) {
-  --nav-height: clamp(80px, 9vw, 136px);
+  --nav-height: clamp(58px, 8svh, 80px);
   position: relative;
-  border-radius: clamp(22px, 2.5vw, 40px) clamp(22px, 2.5vw, 40px) 0 0;
 }
 .masthead {
   position: absolute;
@@ -34,7 +28,11 @@ body:has(.showcase) {
   isolation: isolate;
   overflow: hidden;
   text-align: center;
-  padding: clamp(135px, 12.5vw, 195px) 16px 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: clamp(12px, 2svh, 24px);
+  height: 100svh;
+  padding: var(--nav-height) 16px 8px;
   background: radial-gradient(ellipse 30% 21% at 38% 0%, #f7f3ddaa, transparent),
     radial-gradient(ellipse 25% 18% at 61% 0%, #ece9f7, transparent),
     radial-gradient(ellipse 28% 36% at 37% 62%, #fff8d9aa, transparent),
@@ -50,8 +48,8 @@ body:has(.showcase) {
   font-size: clamp(.8rem, 1.1vw, 1.05rem);
 }
 .showcase h1 {
-  margin: .32em auto;
-  font-size: clamp(48px, 4.5vw, 74px);
+  margin: .22em auto;
+  font-size: clamp(38px, 6svh, 68px);
   font-weight: 600;
   line-height: 1.12;
   letter-spacing: -.045em;
@@ -59,21 +57,20 @@ body:has(.showcase) {
 }
 .showcase-copy p {
   max-width: 495px;
-  margin: 24px auto 0;
+  margin: 8px auto 0;
   font-size: clamp(16px, 1.37vw, 21px);
   line-height: 1.45;
   color: #5f5e5a;
 }
-.hero-actions { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: clamp(24px, 2.7vw, 42px); }
+.hero-actions { display: flex; align-items: center; justify-content: center; gap: 12px; margin-top: clamp(12px, 2svh, 24px); }
 .hero-actions .hero-button { min-height: 50px; }
 .hero-product {
   position: relative;
-  margin: clamp(30px, 3.2vw, 50px) auto 0;
-  width: clamp(330px, 44vw, 690px);
-  max-width: 100%;
+  min-height: 0;
+  width: 100%;
   mask-image: linear-gradient(black 93%, transparent);
 }
-.hero-product img { display: block; width: 100%; height: auto; }
+.hero-product img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .guide-art { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
 .guide-art svg { width: 100%; height: 100%; }
 .guide-art i {
@@ -104,12 +101,24 @@ body:has(.showcase) {
 @media (max-width: 700px) {
   .masthead .brand { font-size: 20px; }
   .masthead .hero-button { font-size: 13px; min-height: 40px; padding-inline: 17px; }
-  .showcase { padding-top: 120px; }
   .showcase-copy p { max-width: 360px; padding-inline: 6px; }
   .hero-actions { gap: 8px; }
   .hero-actions .hero-button { font-size: 14px; padding-inline: 17px; }
   .guide-art { top: 365px; bottom: 0; }
   .guide-art i:nth-of-type(odd) { left: 7%; }
   .guide-art i:nth-of-type(even) { left: 93%; }
-  .hero-product { width: min(80%, 350px); }
+  .hero-product { width: 86%; justify-self: center; }
+}
+
+@media (max-height: 540px) and (min-aspect-ratio: 1/1) {
+  .showcase {
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(0, .8fr);
+    align-items: center;
+    padding-inline: 8%;
+  }
+  .hero-product { height: 100%; }
+  .hero-label { display: none; }
+  .showcase-copy p { font-size: 15px; }
+  .guide-art { inset: 0; opacity: .35; }
+  .guide-art i { display: none; }
 }
