@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Foldover — Simple task management. No fluff.</title><meta name="description" content="A simple daily task list that folds over unfinished tasks to the next day."><meta name="theme-color" content="#f4f3f1"><link rel="icon" href="assets/foldover.png"><link rel="stylesheet" href="style.css?v=3c9bae2"><link rel="stylesheet" href="hero.css?v=mac-steps-1"><script src="site.js?v=3c9bae2" defer></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Foldover — Simple task management. No fluff.</title><meta name="description" content="A simple daily task list that folds over unfinished tasks to the next day."><meta name="theme-color" content="#f4f3f1"><link rel="icon" href="assets/foldover.png"><link rel="stylesheet" href="style.css?v=3c9bae2"><link rel="stylesheet" href="hero.css?v=device-sync-2"><script src="site.js?v=device-sync-2" defer></script></head>
 <body><div class="page">
 <header class="masthead">
   <a class="brand" href="./" aria-label="Foldover home"><img src="assets/foldover-header.png" alt=""></a>
@@ -35,13 +35,12 @@
   <article class="feature rollover">
     <h3>Your week in widgets</h3>
     <div class="widget-preview">
-      <img class="feature-screen" src="assets/widget-home.webp" alt="iPhone Home Screen preview with six small Foldover widgets, Monday through Saturday, each showing its daily tasks." loading="lazy">
-      <img class="sunday-widget" src="assets/widget-sunday.webp" alt="Sunday’s widget with a family meeting and lunch prep." loading="lazy">
+      <img class="feature-screen" src="assets/weekday-home.jpg" alt="iPhone Home Screen with Monday through Friday Foldover widgets and the Weather app." loading="lazy">
     </div>
   </article>
   <article class="feature history">
     <h3>See your progress</h3>
-    <div class="phone history-phone" data-screen="history"></div>
+    <img class="feature-screen" src="assets/history-phone.png" alt="Foldover’s past Monday with two checked tasks and two marked Not completed." loading="lazy">
   </article>
 </div></section>
 <section id="how-it-works" class="how section">
@@ -58,7 +57,8 @@
 <section class="stories" id="everyday" aria-labelledby="reviews-title">
   <div class="stories-intro"><h2 id="reviews-title">Foldover reviews</h2><p>Hear what real users of Foldover think about the app, and how it’s making them more productive.</p>
   </div>
-  <div class="story-cards">
+  <div class="review-window">
+    <div class="story-cards review-page">
     <article class="story">
       <div class="story-head"><span class="avatar" aria-hidden="true">MR</span>
         <div><h3>Maya R.</h3><span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span></div>
@@ -73,20 +73,38 @@
       <small class="sample-label">Illustrative review</small>
       <p>“On Friday I looked back at Monday and saw the calls I’d made and the one I still owed. That little bit of history helped me wrap up my week.”</p>
     </article>
-    <article class="story" hidden>
+    </div>
+    <div class="story-cards review-page" aria-hidden="true">
+    <article class="story">
       <div class="story-head"><span class="avatar" aria-hidden="true">NK</span>
         <div><h3>Nina K.</h3><span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span></div>
       </div>
       <small class="sample-label">Illustrative review</small>
       <p>“I put three things on my list before the kids wake up. Checking off even one feels pretty good on a busy morning.”</p>
     </article>
-    <article class="story" hidden>
+    <article class="story">
       <div class="story-head"><span class="avatar" aria-hidden="true">AW</span>
         <div><h3>Alex W.</h3><span class="review-stars" role="img" aria-label="5 out of 5 stars">★★★★★</span></div>
       </div>
       <small class="sample-label">Illustrative review</small>
       <p>“The widget is how I remember the small stuff. I saw “return the library books” on my home screen just as I grabbed my keys.”</p>
     </article>
+    </div>
+  </div>
+</section>
+<section class="section cloud-sync" aria-labelledby="sync-title">
+  <div class="sync-intro"><h2 id="sync-title">One list. Every device.</h2>
+    <p>With a Foldover subscription, sign in to the same account on iPhone, iPad, and Mac. Add a task on your phone, move it on your iPad, or check it off on your Mac. Cloud sync keeps your changes together.</p></div>
+  <div class="device-lineup">
+  <div class="macbook" role="img" aria-label="Foldover’s native planner open from the Mac menu bar">
+    <div class="mac-display"><div class="mac-desktop">
+      <div class="mac-menubar" aria-hidden="true"><b>Finder</b><span>File　Edit　View　Go　Window　Help</span><img src="assets/menu-icon.png" alt=""><time>Tue Dec 1　9:41 AM</time></div>
+      <img class="mac-panel" src="assets/native-mac.png" alt="" loading="lazy" width="390" height="620">
+      <img class="mac-dock" src="assets/mac-dock.png" alt="" loading="lazy">
+    </div></div><div class="mac-base"></div>
+  </div>
+    <img class="sync-ipad" src="assets/ipad-planner.png" alt="Foldover’s daily planner on iPad" loading="lazy">
+    <img class="sync-iphone" src="assets/tasks-light.webp" alt="The same task list on iPhone" loading="lazy">
   </div>
 </section>
 <section class="section mac-feature" aria-labelledby="mac-title">
@@ -94,15 +112,15 @@
     <p class="mac-kicker">Foldover for Mac</p>
     <h2 id="mac-title">Your day, one click away.</h2>
     <p>Open Foldover from your menu bar to add a task, check one off, or see what’s next. Your list is right there while you work.</p>
-    <a class="pill" href="mailto:support@foldover.xyz?subject=Foldover%20for%20Mac">Ask about Mac early access ↗</a>
+    <button type="button" class="download-badge" disabled aria-label="Download Foldover on the Mac App Store, coming soon"><img src="https://upload.wikimedia.org/wikipedia/commons/5/5d/Download_on_the_Mac_App_Store_Badge_US-UK_RGB_blk.svg" alt=""><span>For Mac</span></button>
     <small>Coming soon for Apple silicon and Intel Macs running macOS 14 or later.</small>
   </div>
-  <div class="macbook" role="img" aria-label="MacBook showing Foldover’s menu bar app with an open Thursday task list.">
+  <div class="macbook" role="img" aria-label="Foldover’s native planner open from the Mac menu bar">
     <div class="mac-display"><div class="mac-desktop">
-      <div class="mac-menubar" aria-hidden="true"><b>Finder</b><img src="assets/foldover.png" alt=""></div>
-      <img class="mac-panel" src="assets/mac-planner.png" alt="" loading="lazy" width="360" height="560">
-    </div></div>
-    <div class="mac-base"></div>
+      <div class="mac-menubar" aria-hidden="true"><b>Finder</b><span>File　Edit　View　Go　Window　Help</span><img src="assets/menu-icon.png" alt=""><time>Tue Dec 1　9:41 AM</time></div>
+      <img class="mac-panel" src="assets/native-mac.png" alt="" loading="lazy" width="390" height="620">
+      <img class="mac-dock" src="assets/mac-dock.png" alt="" loading="lazy">
+    </div></div><div class="mac-base"></div>
   </div>
 </section></main>
-<footer class="section"><div class="footer-main"><a class="brand" href="./"><img src="assets/foldover.png" alt="">Foldover</a><a class="round" href="mailto:support@foldover.xyz" aria-label="Email Foldover support">↗</a></div><div class="footer-bottom"><span>© 2026 Foldover. A fresh start, every day.</span><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Use</a><a href="support.html">Support</a></div></footer></div></body></html>
+<footer class="section"><div class="footer-main"><a class="brand" href="./"><img class="footer-wordmark" src="assets/foldover-header.png" alt="Foldover"></a></div><div class="footer-bottom"><span>© 2026 Foldover.</span><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Use</a><a href="support.html">Support</a></div></footer></div></body></html>
