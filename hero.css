@@ -191,3 +191,54 @@
   .story { min-height: auto; }
   .story-head { margin-bottom: 16px; }
 }
+.page :is(.features .section-intro, .how-heading) {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  align-items: center;
+  text-align: center;
+}
+.page :is(.section-intro, .how-heading) > * {
+  position: relative;
+  left: calc(50% + 9px);
+  width: 100%;
+  max-width: 100%;
+  grid-row: 1;
+  margin: 0;
+}
+.page :is(.section-intro, .how-heading) h2 { grid-column: 1; }
+.page :is(.section-intro, .how-heading) p { grid-column: 2; text-wrap: pretty; }
+.page :is(h1, h2, h3, h4) { font-weight: 900; letter-spacing: -.025em; }
+.steps-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(175px, 22%);
+  gap: clamp(24px, 4vw, 64px);
+  align-items: center;
+}
+.steps { grid-template-columns: repeat(3, minmax(0, 1fr)); padding: 0; }
+.steps .step { grid-column: auto; padding: clamp(16px, 1.8vw, 28px); }
+.step span { float: none; margin-bottom: 24px; }
+.step h3 { font-size: clamp(18px, 1.55vw, 24px); padding: 0; line-height: 1.12; }
+.step p { font-size: 14px; }
+.handset {
+  position: relative;
+  width: min(100%, 248px);
+  justify-self: center;
+  padding: 5px;
+  border: 2px solid #747576;
+  border-radius: 15% / 7%;
+  background: #121212;
+  box-shadow: inset 0 0 0 1px #303030, 0 14px 28px #21181923;
+}
+.handset img { display: block; width: 100%; height: auto; border-radius: 13% / 6%; }
+.handset i { position: absolute; inset: 2.7% 35% auto; height: 3.2%; border-radius: 99px; background: #050505; }
+.story .sample-label { display: block; color: #686762; font-size: 11px; margin-bottom: 5px; }
+@media (max-width: 700px) {
+  .page :is(.features .section-intro, .how-heading) { display: flex; flex-direction: column; gap: 12px; }
+  .page :is(.section-intro, .how-heading) > * { left: auto; max-width: 420px; }
+  .steps-layout { grid-template-columns: 1fr; }
+  .steps { grid-template-columns: 1fr; }
+  .steps .step { min-height: 0; padding-left: 60px; }
+  .step span { position: absolute; top: 18px; left: 19px; }
+  .handset { width: min(66%, 235px); }
+}

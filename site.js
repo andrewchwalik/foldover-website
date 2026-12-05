@@ -28,5 +28,11 @@ function moveReviews(offset) {
   }
 }
 
-document.querySelector('#prev-story')?.addEventListener('click', () => moveReviews(-1));
-document.querySelector('#next-story')?.addEventListener('click', () => moveReviews(1));
+const reviewPanel = document.querySelector('.story-cards');
+if (reviewPanel && reviews.length > 2) {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  window.setInterval(() => {
+    if (document.hidden || reviewPanel.matches(':hover, :focus-within')) return;
+    moveReviews(2);
+  }, reducedMotion.matches ? 18000 : 9000);
+}
