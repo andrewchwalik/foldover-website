@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Foldover — A fresh start. Nothing lost.</title><meta name="description" content="A calmer daily planner. Finish what matters, carry unfinished tasks forward, and keep a clear record of every day."><meta name="theme-color" content="#f4f3f1"><link rel="icon" href="assets/foldover.png"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="hero.css"><script src="site.js" defer></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Foldover — Simple task management. No fluff.</title><meta name="description" content="A simple daily task list that folds over unfinished tasks to the next day."><meta name="theme-color" content="#f4f3f1"><link rel="icon" href="assets/foldover.png"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="hero.css"><script src="site.js" defer></script></head>
 <body><a class="skip" href="#main">Skip to content</a><div class="page">
 <header class="masthead">
   <a class="brand" href="#" aria-label="Foldover home"><img src="assets/foldover.png" alt="">Foldover</a>
@@ -18,17 +18,32 @@
     <i></i><i></i><i></i><i></i><i></i><i></i>
   </div>
   <div class="showcase-copy">
-    <span class="hero-label">Make room for what matters</span>
-    <h1 id="hero-title">A fresh start.<br>Nothing lost.</h1>
-    <p>Your day, a little lighter. A simple planner that carries unfinished tasks forward.</p>
+    <h1 id="hero-title">Simple task management.<br>No fluff.</h1>
+    <p>A simple daily task list that folds over unfinished tasks to the next day.</p>
     <div class="hero-actions">
-      <a class="hero-button" href="#get-app">Get Foldover</a>
-      <a class="hero-button" href="https://momentum-planner.chwalik.workers.dev/login">Open web app <span aria-hidden="true">↗</span></a>
+      <button type="button" class="download-badge" disabled aria-label="Download Foldover for iPhone on the App Store, coming soon"><img src="assets/app-store.svg" alt=""><span>For iPhone</span></button>
+      <button type="button" class="download-badge" disabled aria-label="Download Foldover on the Mac App Store, coming soon"><img src="https://upload.wikimedia.org/wikipedia/commons/5/5d/Download_on_the_Mac_App_Store_Badge_US-UK_RGB_blk.svg" alt=""><span>For Mac</span></button>
     </div>
   </div>
   <div class="hero-product"><img src="assets/iphone-in-hand.webp" alt="Foldover on iPhone showing Tuesday’s tasks, a completed item, and the days ahead." fetchpriority="high"></div>
 </section>
-<section id="features" class="features section"><div class="section-intro"><p>One place for today’s plans, tomorrow’s possibilities, and everything you’ve already accomplished.</p><a class="round" href="#how-it-works" aria-label="See how Foldover works">↓</a><h2>Less managing.<br>More doing.</h2></div><div class="feature-grid"><article class="feature daily"><span class="card-icon">☷</span><h3>A clear view<br>of today</h3><div class="phone mini-phone" data-screen="today"></div></article><article class="feature rollover"><span class="card-icon">↗</span><h3>Plans change.<br>Tasks follow.</h3><div class="roll-art"><div class="day-sheet"><small>MONDAY</small><b>23</b><span>◻ Read a chapter</span><span>◻ Go for a walk</span></div><div class="fold-arrow">↗</div><div class="day-sheet front"><small>TUESDAY</small><b>24</b><span>◻ Read a chapter</span><span>◻ Go for a walk</span><em>A fresh start</em></div></div></article><article class="feature history"><span class="card-icon">◷</span><h3>Keep the history.<br>See your progress.</h3><div class="phone mini-phone" data-screen="history"></div></article></div></section>
+<section id="features" class="features section"><div class="section-intro"><p>One place to plan your week, see everything you're working on, and track your progress.</p><h2>Less managing.<br>More doing.</h2></div><div class="feature-grid">
+  <article class="feature daily">
+    <h3>A clear view of today</h3>
+    <img class="feature-screen" src="assets/tasks-light.webp" alt="Foldover’s Tuesday list in light mode with one task checked off." loading="lazy">
+  </article>
+  <article class="feature rollover">
+    <h3>Your week in widgets</h3>
+    <div class="widget-preview">
+      <img class="feature-screen" src="assets/widget-home.webp" alt="iPhone Home Screen preview with six small Foldover widgets, Monday through Saturday, each showing its daily tasks." loading="lazy">
+      <img class="sunday-widget" src="assets/widget-sunday.webp" alt="Sunday’s widget with a family meeting and lunch prep." loading="lazy">
+    </div>
+  </article>
+  <article class="feature history">
+    <h3>See your progress</h3>
+    <img class="feature-screen" src="assets/tasks-dark.webp" alt="Foldover in dark mode showing a completed task and daily completion counts." loading="lazy">
+  </article>
+</div></section>
 <section id="how-it-works" class="how section"><div class="how-heading"><h2>Simple steps to<br>a lighter, more<br>focused day.</h2><p>A daily rhythm that feels natural. Capture a thought, make a plan, and let tomorrow take care of what comes next.</p></div><div class="steps-layout"><div class="steps"><article class="step one"><span>01</span><h3>Start with today</h3><p>Add what’s on your mind. Keep your daily list clear and manageable.</p></article><article class="step two"><span>02</span><h3>Make a little progress</h3><p>Check things off as you go. Every completed task counts.</p></article><article class="step three"><span>03</span><h3>Let unfinished tasks fold over</h3><p>At the day’s end, unfinished tasks carry forward for another chance.</p></article><article class="step four"><span>04</span><h3>Look back with clarity</h3><p>Past days keep a read-only record of what you finished and what moved on.</p></article></div><div class="phone steps-phone" data-screen="today"></div><div class="step-cta"><p>A little less to keep<br>in your head.</p><a class="pill small" href="#get-app">Get Foldover ↗</a></div></div></section>
 <section class="stories" id="everyday"><div class="stories-intro"><h2>For real days.<br>And everything<br>that comes with them.</h2><div class="arrows"><button id="prev-story" aria-label="Previous everyday scenarios">←</button><button id="next-story" aria-label="Next everyday scenarios">→</button></div></div><div class="story-cards" aria-live="polite"><article class="story"><div class="story-head"><span class="avatar">☀</span><div><h3>The busy morning</h3><small>A little more clarity</small></div></div><p>Work, errands, a moment for yourself. Put it all in one place and pick the next thing that matters.</p></article><article class="story"><div class="story-head"><span class="avatar">↗</span><div><h3>The change of plans</h3><small>A little more breathing room</small></div></div><p>Some days don’t go to plan. Unfinished tasks roll into tomorrow, while today’s record stays right where it belongs.</p></article></div></section>
 <section id="get-app" class="download section"><div class="download-copy"><p class="kicker">Ready for a little more headspace?</p><h2>Meet your new<br>daily rhythm. <span>↓</span></h2><div class="download-bottom"><a class="pill" href="mailto:support@foldover.xyz?subject=Foldover%20early%20access"><span>↗</span><span><small>App Store release coming soon</small>Ask about early access</span></a><p>Built for iPhone and iPad.<br><a href="#mac-download">Explore Foldover for Mac ↗</a></p></div></div><div class="phone download-phone" data-screen="today"></div></section><section id="mac-download" class="section mac-release"><h2>Foldover for Mac.</h2><p>Your week, one click away in the menu bar. Built for Apple silicon and Intel Macs running macOS 14 or later.</p><p class="release-status">Public download coming soon. We’re finishing distribution signing and account setup.</p><a class="pill" href="mailto:support@foldover.xyz?subject=Foldover%20for%20Mac">Ask about Mac early access ↗</a></section></main>
