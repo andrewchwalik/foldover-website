@@ -304,5 +304,5 @@
 .device-lineup .macbook { width: 77%; margin-left: auto; }
 .sync-ipad, .sync-iphone { position: absolute; height: auto; background: #121215; border: clamp(2px,.45vw,7px) solid #161619; outline: 1px solid #7f8084; box-shadow: 0 5px 14px #1c142622; }
 .sync-ipad { left: 1%; bottom: 4%; width: 34%; border-radius: 5% / 4%; }
-.sync-iphone { left: 29%; bottom: 0; width: 11.5%; border-radius: 15% / 7%; }
+.sync-iphone { left: 29%; bottom: 0; width: 11.5%; border-width: clamp(1px, .15vw, 2px); border-radius: 15% / 7%; }
 @media (max-width: 700px) { .device-lineup .mac-menubar span { display:none; } }
