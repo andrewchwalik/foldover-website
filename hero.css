@@ -242,3 +242,29 @@
   .step span { position: absolute; top: 18px; left: 19px; }
   .handset { width: min(66%, 235px); }
 }
+.steps-layout { grid-template-columns: minmax(0, 670px) minmax(180px, 248px); justify-content: center; gap: clamp(30px, 6vw, 96px); }
+.steps { grid-template-columns: 1fr; gap: 14px; }
+.steps .step { min-height: 0; padding: 22px 26px 22px 68px; }
+.steps .step span { position: absolute; left: 24px; top: 23px; }
+.mac-feature {
+  margin-block: clamp(54px, 7vw, 96px); padding: clamp(24px, 4vw, 64px);
+  display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.25fr);
+  gap: clamp(22px, 4vw, 58px); align-items: center;
+  background: #f0edf4; border-radius: 30px;
+}
+.mac-copy h2 { margin: 10px 0 16px; font-size: clamp(36px, 4vw, 60px); line-height: 1; }
+.mac-kicker { font-weight: 650; }
+.mac-copy .pill { margin: 24px 0 10px; }
+.mac-copy small { display: block; color: #605c65; }
+.mac-display { width: 89%; margin: auto; padding: 1.15%; border: 2px solid #707074; border-radius: 4% / 6%; background: #161619; }
+.mac-desktop { position: relative; aspect-ratio: 1.55; overflow: hidden; border-radius: 2% / 3%; background: radial-gradient(ellipse at 10% 105%, #412936 18%, transparent 55%), linear-gradient(35deg, #aa6376 20%, #f0aa91 45%, #e8c5c8 48%, #9487b0 75%, #49435c); }
+.mac-menubar { height: 6%; background: #ffffff91; display: flex; align-items: center; justify-content: space-between; padding: 0 14% 0 3%; font-size: clamp(8px, .8vw, 12px); }
+.mac-menubar img { height: 85%; width: auto; }
+.mac-panel { position: absolute; top: 6%; right: 6%; height: 90%; width: auto; border-radius: 3%; box-shadow: 0 5px 18px #0005; }
+.mac-base { width: 100%; height: clamp(7px, 1vw, 14px); border-radius: 2px 2px 8% 8% / 2px 2px 90% 90%; background: linear-gradient(#b6b6bb, #dddde1 40%, #818187); box-shadow: 0 8px 9px -5px #29212c55; }
+.mac-base::before { content: ''; display: block; margin: auto; width: 18%; height: 34%; border-radius: 0 0 8px 8px; background: #818187; }
+@media (max-width: 700px) {
+  .steps-layout, .mac-feature { grid-template-columns: 1fr; }
+  .steps .step { padding: 20px 17px 20px 54px; }
+  .steps .step span { left: 16px; top: 21px; }
+}
